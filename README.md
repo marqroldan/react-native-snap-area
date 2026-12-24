@@ -1,10 +1,8 @@
 # react-native-snap-area
 
-Creates an area that makes the sides or specific points snappable by the child
-
+Creates an area that makes the sides or specific points snappable by the child on iOS, Android, and Web.
 
 https://github.com/marqroldan/react-native-snap-area/assets/11716376/72ff1afa-7d8f-4f5c-b94d-ffb358fe6125
-
 
 ## Installation
 
@@ -17,7 +15,7 @@ Handler 2 should remain on `react-native-snap-area@0.1.x`.
 
 ## Usage
 
-```js
+```tsx
 import SnapArea from 'react-native-snap-area';
 
 const snapPoints = [
@@ -25,23 +23,34 @@ const snapPoints = [
   [1, 1, 1],
   [1, 1],
 ];
-// Check out the example App.tsx file file to test it
 
 function App() {
   return (
-    <SnapArea snapPoints={snapPoints}>
-      <View
-        style={[
-          styles.head,
-          { backgroundColor: 'black' },
-          childChanged ? { width: 75, height: 150 } : undefined,
-        ]}
-      />
+    <SnapArea
+      constrainToBounds
+      initialPosition={{ x: 1, y: 1 }}
+      snapPoints={snapPoints}
+    >
+      <View style={{ width: 75, height: 150, backgroundColor: 'black' }} />
     </SnapArea>
-  )
+  );
 }
-
 ```
+
+## Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `snapPoints` | `(1 \| 0)[][]` | — | Implicit grid of snap targets across the container. |
+| `snapPointsExplicit` | `{ x: number; y: number }[]` | — | Explicit snap targets in container coordinates. |
+| `wrapType` | `'edge' \| 'around'` | `'edge'` | How implicit snap targets distribute inside the container. |
+| `initialPosition` | `{ x: number; y: number }` | — | Initial normalized anchor (`0`–`1`) preserved proportionally across resizes. |
+| `constrainToBounds` | `boolean` | `false` | Clamps drag motion, rendering, and spring settle within container bounds. |
+| `minDistance` | `number` | `6` | Pointer travel in points before dragging activates (preserves child taps). |
+
+## Web Support
+
+Uses the same Gesture Handler 3 `usePanGesture` implementation as native, with `touchAction="none"` and a click-capture guard that suppresses only synthetic release clicks immediately after a drag.
 
 ## Contributing
 
